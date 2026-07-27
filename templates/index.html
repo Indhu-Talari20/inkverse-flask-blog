@@ -1,0 +1,86 @@
+{% include "header.html" %}
+
+<!-- ================= HERO SECTION ================= -->
+<header class="hero-section">
+
+    <div class="hero-content">
+
+        <h1>InkVerse</h1>
+
+        <p class="hero-tagline">
+            Where Ideas Meet Innovation
+        </p>
+
+        <p class="hero-description">
+            Discover insightful articles on Software Development, Python,
+            Java, Artificial Intelligence, Web Technologies, and modern
+            programming trends.
+        </p>
+
+        <a href="#articles" class="btn btn-hero">
+            Explore Articles →
+        </a>
+
+    </div>
+
+</header>
+
+<!-- ================= BLOG POSTS ================= -->
+<section id="articles" class="container px-4 px-lg-5 mt-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8">
+
+            {% for post in all_posts %}
+
+            <div class="post-preview">
+
+                <a href="{{ url_for('show_post', post_id=post.id) }}">
+                    <h2 class="post-title">
+                        {{ post.title }}
+                    </h2>
+
+                    <h3 class="post-subtitle">
+                        {{ post.subtitle }}
+                    </h3>
+                </a>
+
+                <p class="post-meta">
+                    Posted by
+                    <a href="#">{{ post.author.name }}</a>
+                    on {{ post.date }}
+
+                    {% if current_user.is_authenticated and current_user.id == 1 %}
+        |               <a href="{{ url_for('delete_post', post_id=post.id) }}"
+                            style="color:red; text-decoration:none;">
+                           Delete
+                        </a>
+                    {% endif %}
+                </p>
+
+            </div>
+
+            <hr class="my-5">
+
+            {% endfor %}
+
+
+
+            <!-- Admin Button -->
+            {% if current_user.id == 1 %}
+            <div class="d-flex justify-content-end mb-5">
+                <a class="btn btn-primary"
+                   href="{{ url_for('add_new_post') }}">
+                    + Create New Post
+                </a>
+            </div>
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% include "footer.html" %}
